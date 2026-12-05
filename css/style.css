@@ -1,0 +1,223 @@
+*{box-sizing:border-box}
+:root{--ink:#151b2a;--muted:#77808d;--line:#e8edf2;--blue:#1769dc;--green:#00b978;--red:#ed3345;--bg:#f6f8fb}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font-family:"Tajawal",sans-serif;color:var(--ink)}
+button,a{font:inherit}
+button{cursor:pointer}
+.app-shell{max-width:1600px;margin:auto;display:flex;min-height:100vh}
+.sidebar{width:270px;background:#fff;border-left:1px solid var(--line);padding:28px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin:5px 8px 42px}
+.brand-icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#0875ff,#4c2be2);display:grid;place-items:center;color:white;font-size:29px;box-shadow:0 8px 20px #2459df30}
+.brand b{font-size:25px;display:block}
+.brand small,.sidebar-bottom small{display:block;color:var(--muted);font-size:13px}
+.side-label{font-size:13px;color:#a0a8b3;margin:0 12px 13px}
+.side-nav{display:grid;gap:7px}
+.side-nav a{padding:13px 14px;border-radius:12px;text-decoration:none;color:#606a78;font-weight:600;display:flex;align-items:center;gap:13px}
+.side-nav a span{font-size:22px;width:24px;text-align:center}
+.side-nav a.active,.side-nav a:hover{background:#edf4ff;color:#1769dc}
+.quick-label{margin-top:38px}
+.quick-actions{display:grid;gap:8px}
+.quick-actions button{border:0;background:transparent;text-align:right;padding:11px 13px;color:#596473;border-radius:10px}
+.quick-actions button:hover{background:#f3f6fa}
+.quick-actions i{font-style:normal;color:#1769dc;font-size:19px;margin-left:10px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 5px 0;display:flex;align-items:center;gap:10px}
+.sidebar-bottom b{font-size:14px}
+.avatar,.person{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00c8a0,#2376e8);color:#fff;font-weight:800}
+.dots{margin-right:auto;border:0;background:none;color:#777}
+.main-content{width:min(100% - 270px,1100px);padding:30px 34px 50px;margin:0 auto}
+.mobile-top{display:none}
+.welcome-card,.panel,.stat-card{background:#fff;border:1px solid #e5e9ee;border-radius:25px;box-shadow:0 2px 5px #17243a0d,0 5px 12px #17243a08}
+.welcome-card{padding:32px;margin-bottom:26px;background:linear-gradient(120deg,#fff,#f6faff)}
+.welcome-top{display:flex;align-items:center;justify-content:space-between}
+.welcome-brand{display:flex;align-items:center;gap:14px}
+.brand-icon.large{width:76px;height:76px;border-radius:24px;font-size:39px}
+.welcome-brand h1{font-size:34px;margin:0;font-weight:900}
+.welcome-brand p{margin:2px 0;color:#68717d;font-size:17px;font-weight:600}
+.welcome-tools{display:flex;align-items:center;gap:12px}
+.profile{width:62px;height:62px;border:5px solid #fff;box-shadow:0 2px 7px #0002;margin-left:22px}
+.round-btn{position:relative;width:48px;height:48px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:25px;color:#4e5968}
+.round-btn em{position:absolute;top:-7px;right:-4px;background:#f22d45;color:white;font-size:12px;font-style:normal;border-radius:50%;width:20px;height:20px}
+.online{margin-top:28px;background:#e9fff4;color:#00a96c;border:1px solid #d4f8e7;border-radius:13px;text-align:center;padding:12px;font-weight:700}
+.online span{margin-right:8px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:26px}
+.stat-card{padding:27px 30px;min-height:160px}
+.stat-card p{margin:0 0 12px;color:#737c88;font-size:17px;font-weight:700}
+.stat-card strong{font-size:34px;display:block;white-space:nowrap}
+.stat-card strong small,.bill-total small{font-size:20px}
+.positive,.negative{display:block;font-size:19px;font-weight:800;margin-top:9px}
+.positive,.green-text{color:#00a968}
+.negative{color:#e5243c}
+.panel{padding:25px 28px;margin-bottom:25px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.panel-heading h2{font-size:25px;margin:0;font-weight:800}
+.panel-heading a{color:#5d6876;text-decoration:none;font-size:17px}
+.activity-list{display:grid;gap:14px}
+.activity{border-radius:15px;padding:19px;display:flex;align-items:center;gap:14px;border-right:5px solid}
+.activity.blue{background:#edf6ff;border-color:#1683f4}
+.activity.green{background:#eafff3;border-color:#00bd78}
+.activity-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#d8ebff;color:#0876e8;font-size:24px}
+.green .activity-icon{background:#d4ffea;color:#00a96b}
+.activity div{flex:1}
+.activity b{font-size:19px}
+.activity p{margin:5px 0;color:#596574}
+.activity small{color:#7d8794}
+.activity label{color:#1769dc}
+.green label{color:#00a968}
+.show-all{display:block;margin:22px auto 0;border:0;border-top:1px solid #edf0f3;padding:17px 10px 0;width:100%;background:none;color:#1769dc;font-size:18px;font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px;text-align:right}
+th{color:#68717d;font-size:15px;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid #f0f2f5;font-size:14px;white-space:nowrap}
+td:first-child{min-width:190px}
+td b{display:inline-block;vertical-align:middle}
+td small{display:block;color:#8a929d;margin-right:48px}
+.person,.merchant{display:inline-grid;vertical-align:middle;margin-left:9px}
+.merchant{width:40px;height:40px;border-radius:50%;place-items:center;font-size:19px}
+.food{background:#fff0d5}.shop{background:#e1f1ff}.fuel{background:#ffe4e8}.net{background:#e9e7ff}.gray{background:#aaa}
+.tag,.status{display:inline-block;border-radius:20px;padding:5px 11px;font-weight:700}
+.income,.work{background:#d9ffed;color:#008c58}
+.food-tag{background:#fff0d7;color:#a74b00}
+.shopping{background:#e1efff;color:#155bb4}
+.split{background:#f5e3ff;color:#8b35ae}
+.transport{background:#ffe3e6;color:#b31d37}
+.entertainment{background:#e9e7ff;color:#5741c6}
+.done{background:#e2fff0;color:#07965f}
+.pending{background:#fff3d9;color:#a96a00}
+.money{font-weight:800}.plus{color:#00a86b}
+.bill-total{text-align:center;margin:10px 0 25px}
+.bill-total strong{display:block;font-size:42px}
+.bill-total span{color:#7b8490;font-size:18px}
+.bills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bill{background:#f8fafc;border:1px solid #f0f2f5;border-radius:17px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+.bill i{font-style:normal;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:25px;background:#dceeff;color:#0875df}
+.bill i.electric{background:#fff4b9;color:#c68b00}
+.bill i.netflix{background:#ffe4e8;color:#e51c3a}
+.bill i.phone{background:#d8ffec;color:#00a96b}
+.bill span{color:#737d89}.bill b{font-size:20px}
+.bill small{font-size:14px;color:#7d8793}
+.bill .red{color:#e33a4c}.bill .orange{color:#dc7c00}
+.budget-summary{background:linear-gradient(110deg,#eef7ff,#eef0ff);border:1px solid #e0eafa;border-radius:18px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.budget-summary div:not(.progress){display:flex;flex-direction:column;gap:7px}
+.budget-summary span{color:#1769c7;font-size:17px}
+.budget-summary strong{font-size:30px;color:#183b7e}
+.budget-summary small{color:#6d7887;font-size:15px}
+.budget-summary div:nth-child(2){text-align:left}
+.budget-summary div:nth-child(2) span,.budget-summary div:nth-child(2) strong{color:#00a968}
+.progress{grid-column:1/-1;height:12px;background:#dce5f0;border-radius:20px;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0787ef,#6b55f5)}
+.budget-list{display:grid;gap:13px;margin-top:20px}
+.budget-row{display:grid;grid-template-columns:55px 1fr auto;align-items:center;gap:14px;padding:17px;border:1px solid #edf0f3;border-radius:17px}
+.budget-row>i{font-style:normal;width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#fff0d8;color:#e18b00;font-size:23px}
+.budget-row b{font-size:18px}
+.budget-row small{display:block;color:#7d8792;font-size:14px;margin-top:4px}
+.budget-row>strong{text-align:left;font-size:18px}
+.budget-row>strong small{color:#00a968}
+.bar{height:6px;background:#edf0f4;border-radius:20px;margin-top:9px;overflow:hidden}
+.bar i{height:100%;display:block;background:#247de8;border-radius:20px}
+.chart-legend{display:flex;justify-content:center;gap:25px;color:#6e7885}
+.chart-legend span{display:flex;align-items:center;gap:8px}
+.chart-legend i{width:13px;height:13px;border-radius:3px}
+.legend-green{background:#00b982}.legend-red{background:#f33146}
+.chart-box{height:280px;margin-top:20px}
+.account-list{display:grid;gap:15px}
+.account-row{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;background:#f8fafc;border:1px solid #f0f2f5;border-radius:17px;padding:18px}
+.account-row>i{font-style:normal;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#dceeff;color:#1769dc}
+.account-row .saving{background:#d9ffed;color:#00a968}
+.account-row .credit{background:#f7e3ff;color:#a32bd0}
+.account-row b{font-size:21px;font-weight:600}
+.account-row small{display:block;color:#7b8490;font-size:15px}
+.account-row strong{font-size:20px}
+.payment-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.payment-card{height:260px;border-radius:22px;color:#fff;padding:28px;position:relative;box-shadow:0 10px 20px #18234a18;display:flex;flex-direction:column}
+.visa{background:#3926b6}.mastercard{background:#e60036}
+.paypal{background:#0645bd;grid-column:1/-1;height:230px}
+.card-chip{position:absolute;left:28px;top:30px;background:#ffffff38;border-radius:9px;padding:10px 18px}
+.card-brand{font-size:22px;background:#fff;color:#3026a8;align-self:flex-start;padding:5px 9px;border-radius:5px}
+.mastercard .card-brand{background:transparent;color:white}
+.main-number{font-size:23px;letter-spacing:2px;margin-top:50px;direction:ltr;text-align:right}
+.card-info{display:flex;justify-content:space-between;margin-top:auto;line-height:1.6;color:#e8e8ff}
+.card-info b{font-size:17px;color:#fff}
+.payment-card>small{position:absolute;right:25px;top:25px;background:#ffffff30;border-radius:20px;padding:7px 12px}
+.paypal-logo{font-size:50px;font-style:italic}
+.paypal-title{font-size:23px;margin-top:10px}
+.paypal .card-info{margin-top:auto}
+.verified{color:#00d99a!important}
+footer{text-align:center;color:#9aa2ad;padding:10px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10182780;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,440px);background:#fff;border-radius:22px;padding:28px;position:relative;box-shadow:0 20px 70px #0003}
+.modal h2{margin:0 0 20px}
+.modal-close{position:absolute;left:17px;top:13px;border:0;background:none;font-size:28px;color:#778}
+.modal form{display:grid;gap:14px}
+.modal label{display:grid;gap:7px;font-weight:700}
+.modal input,.modal select{width:100%;padding:12px;border:1px solid #dfe5ec;border-radius:10px;font:inherit}
+.primary-btn{border:0;background:#1769dc;color:white;padding:13px;border-radius:11px;font-weight:800}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#172238;color:white;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){
+.sidebar{width:230px}
+.main-content{width:calc(100% - 230px);padding:24px 20px}
+.stats-grid{gap:12px}
+.stat-card{padding:22px}
+.stat-card strong{font-size:28px}
+.bills-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.app-shell{display:block}
+.sidebar{position:fixed;z-index:15;right:0;top:0;width:280px;transform:translateX(110%);transition:.25s;box-shadow:-10px 0 35px #0002}
+.sidebar.open{transform:translateX(0)}
+.main-content{width:100%;padding:0 16px 35px}
+.mobile-top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 5px}
+.mobile-top button{border:0;background:none;font-size:25px}
+.mobile-top b{font-size:21px}
+.mobile-top .brand-icon{width:36px;height:36px;border-radius:11px;font-size:22px}
+.welcome-card{padding:22px 18px;margin:8px 0 22px;border-radius:22px}
+.welcome-brand{gap:10px}
+.brand-icon.large{width:62px;height:62px;border-radius:19px;font-size:32px}
+.welcome-brand h1{font-size:27px}
+.welcome-brand p{font-size:14px}
+.welcome-tools{gap:7px}
+.profile{width:50px;height:50px;margin-left:5px}
+.round-btn{width:42px;height:42px;border-radius:14px;font-size:22px}
+.online{margin-top:22px;padding:10px}
+.stats-grid{grid-template-columns:1fr;gap:18px;margin-bottom:22px}
+.stat-card{min-height:178px;padding:30px 24px;border-radius:24px}
+.stat-card p{font-size:18px;margin-bottom:14px}
+.stat-card strong{font-size:42px}
+.positive,.negative{font-size:20px}
+.panel{padding:22px 20px;margin-bottom:20px;border-radius:24px}
+.panel-heading h2{font-size:22px}
+.panel-heading a{font-size:15px}
+.activity{padding:15px 12px;gap:10px}
+.activity b{font-size:17px}
+.activity p{font-size:14px}
+.activity label{font-size:14px}
+.activity-icon{width:42px;height:42px;flex-shrink:0}
+.table-wrap{margin:0 -5px}
+.bills-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.bill{padding:16px 8px}
+.bill-total strong{font-size:38px}
+.budget-summary{padding:18px;gap:10px}
+.budget-summary strong{font-size:25px}
+.budget-row{grid-template-columns:45px 1fr auto;padding:13px 10px;gap:9px}
+.budget-row>i{width:42px;height:42px}
+.budget-row b{font-size:16px}
+.budget-row>strong{font-size:15px}
+.chart-box{height:250px}
+.account-row{grid-template-columns:48px 1fr auto;padding:14px 11px;gap:9px}
+.account-row>i{width:45px;height:45px;font-size:22px}
+.account-row b{font-size:17px}
+.account-row small{font-size:13px}
+.account-row strong{font-size:15px;max-width:112px;text-align:left}
+.payment-cards{grid-template-columns:1fr}
+.payment-card,.paypal{grid-column:auto;height:245px;padding:24px}
+.paypal{height:220px}
+.main-number{font-size:20px}
+.card-info b{font-size:15px}
+}
+@media(min-width:701px) and (max-width:900px){
+.stats-grid{grid-template-columns:1fr}
+.payment-cards{grid-template-columns:1fr}
+.paypal{grid-column:auto}
+.account-row{grid-template-columns:50px 1fr auto}
+}

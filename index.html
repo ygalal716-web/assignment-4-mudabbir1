@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدبّر | إدارة أموالك بذكاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home">
+        <span class="brand-icon">▤</span>
+        <span><b>مدبّر</b><small>إدارة أموالك بذكاء</small></span>
+      </a>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav class="side-nav">
+        <a class="active" href="#home"><span>⌂</span> الصفحة الرئيسية</a>
+        <a href="#transactions"><span>⇄</span> المعاملات</a>
+        <a href="#budgets"><span>▥</span> الميزانيات</a>
+        <a href="#savings"><span>◉</span> المدخرات</a>
+        <a href="#bills"><span>▣</span> الفواتير الشهرية</a>
+      </nav>
+      <div class="side-label quick-label">إجراءات سريعة</div>
+      <div class="quick-actions">
+        <button data-action="send"><i>↗</i> إرسال أموال</button>
+        <button data-action="add"><i>＋</i> إضافة أموال</button>
+        <button data-action="bill"><i>▤</i> دفع فاتورة</button>
+        <button data-action="invest"><i>⌁</i> استثمار</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar">س</div>
+        <div><b>سيف أسامة</b><small>الحساب الشخصي</small></div>
+        <button class="dots">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="mobile-top">
+        <button id="menuBtn">☰</button>
+        <b>مدبّر</b><span class="brand-icon">▤</span>
+      </header>
+
+      <section class="welcome-card">
+        <div class="welcome-top">
+          <div class="welcome-brand">
+            <span class="brand-icon large">▤</span>
+            <div><h1>مدبّر</h1><p>إدارة أموالك بذكاء</p></div>
+          </div>
+          <div class="welcome-tools">
+            <div class="avatar profile">س</div>
+            <button class="round-btn">♧<em>2</em></button>
+            <button class="round-btn" id="searchBtn">⌕</button>
+          </div>
+        </div>
+        <div class="online">● <span>متصل</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p>الرصيد الحالي</p>
+          <strong>8,450 <small>جنية</small></strong>
+          <span class="positive">↑ +2.5%</span>
+        </article>
+        <article class="stat-card">
+          <p>الدخل</p>
+          <strong>15,000 <small>جنية</small></strong>
+          <span class="positive">↑ +8.2%</span>
+        </article>
+        <article class="stat-card">
+          <p>المصروفات</p>
+          <strong>10,000 <small>جنية</small></strong>
+          <span class="negative">↓ -1.2%</span>
+        </article>
+      </section>
+
+      <section class="panel" id="activities">
+        <div class="panel-heading">
+          <h2>الأنشطة الحديثة</h2>
+          <a href="#transactions">عرض الكل ‹</a>
+        </div>
+        <div class="activity-list">
+          <div class="activity blue">
+            <span class="activity-icon">♟</span>
+            <div>
+              <b>إنشاء حساب توفير جديد</b>
+              <p>تم إنشاء حساب توفير بنك الأهلي بنجاح</p>
+              <small>منذ ساعة واحدة</small>
+            </div>
+            <label>حساب</label>
+          </div>
+          <div class="activity green">
+            <span class="activity-icon">▰</span>
+            <div>
+              <b>إضافة بطاقة جديدة</b>
+              <p>تمت إضافة بطاقة Visa الجديدة ****2847</p>
+              <small>منذ 3 ساعات</small>
+            </div>
+            <label>بطاقة</label>
+          </div>
+        </div>
+        <button class="show-all" id="showActivities">عرض جميع الأنشطة (23)</button>
+      </section>
+
+      <section class="panel" id="transactions">
+        <div class="panel-heading">
+          <h2>المعاملات الأخيرة</h2>
+          <a href="#transactions">عرض الكل ‹</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>المعاملة</th><th>الفئة</th><th>التاريخ</th><th>الحالة</th><th>المبلغ</th></tr>
+            </thead>
+            <tbody id="transactionsBody">
+              <tr>
+                <td><span class="person">م</span><b>محمود النجار</b><small>تحويل أموال</small></td>
+                <td><span class="tag income">↓ دخل</span></td>
+                <td>14 أكتوبر 2025</td>
+                <td><span class="status done">مكتمل</span></td>
+                <td class="money plus">+350 جنية</td>
+              </tr>
+              <tr>
+                <td><span class="merchant food">♨</span><b>مطعم Meat moot</b><small>دفع مطعم</small></td>
+                <td><span class="tag food-tag">🍴 طعام</span></td>
+                <td>14 أكتوبر 2025</td>
+                <td><span class="status done">مكتمل</span></td>
+                <td class="money">-2,200 جنية</td>
+              </tr>
+              <tr>
+                <td><span class="merchant shop">🛒</span><b>مشتريات Amazon</b><small>تسوق إلكتروني</small></td>
+                <td><span class="tag shopping">🛒 تسوق</span></td>
+                <td>13 أكتوبر 2025</td>
+                <td><span class="status done">مكتمل</span></td>
+                <td class="money">-1,250 جنية</td>
+              </tr>
+              <tr>
+                <td><span class="person">ع</span><b>عمر المهدي</b><small>دفع فاتورة مقسمة</small></td>
+                <td><span class="tag split">♣ فاتورة مقسمة</span></td>
+                <td>13 أكتوبر 2025</td>
+                <td><span class="status done">مكتمل</span></td>
+                <td class="money">-1,400 جنية</td>
+              </tr>
+              <tr>
+                <td><span class="person gray">م</span><b>محمد عوض</b><small>دفع عمل حر</small></td>
+                <td><span class="tag work">▣ عمل</span></td>
+                <td>12 أكتوبر 2025</td>
+                <td><span class="status done">مكتمل</span></td>
+                <td class="money plus">+2,500 جنية</td>
+              </tr>
+              <tr>
+                <td><span class="merchant fuel">⛽</span><b>محطة وقود Shell</b><small>شراء وقود</small></td>
+                <td><span class="tag transport">🚘 مواصلات</span></td>
+                <td>12 أكتوبر 2025</td>
+                <td><span class="status pending">معلق</span></td>
+                <td class="money">-700 جنية</td>
+              </tr>
+              <tr>
+                <td><span class="merchant net">▣</span><b>اشتراك Netflix</b><small>اشتراك شهري</small></td>
+                <td><span class="tag entertainment">▣ ترفيه</span></td>
+                <td>11 أكتوبر 2025</td>
+                <td><span class="status done">مكتمل</span></td>
+                <td class="money">-780 جنية</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="bills">
+        <div class="panel-heading">
+          <h2>الفواتير الشهرية</h2>
+          <a href="#bills">عرض الكل ‹</a>
+        </div>
+        <div class="bill-total">
+          <strong>1920 <small>جنية</small></strong>
+          <span>إجمالي الفواتير الشهرية</span>
+        </div>
+        <div class="bills-grid">
+          <article class="bill"><i class="wifi">⌁</i><span>إنترنت</span><b>450 جنية</b><small class="red">يستحق في 3 أيام</small></article>
+          <article class="bill"><i class="electric">ϟ</i><span>كهرباء</span><b>400 جنية</b><small class="orange">يستحق في 5 أيام</small></article>
+          <article class="bill"><i class="netflix">▣</i><span>Netflix</span><b>780 جنية</b><small>يستحق في 15 يوم</small></article>
+          <article class="bill"><i class="phone">☎</i><span>هاتف</span><b>290 جنية</b><small class="green-text">يستحق في 10 أيام</small></article>
+        </div>
+      </section>
+
+      <section class="panel" id="budgets">
+        <div class="panel-heading">
+          <h2>نظرة عامة على الميزانية</h2>
+          <a href="#budgets">التفاصيل ‹</a>
+        </div>
+        <div class="budget-summary">
+          <div><span>إجمالي الميزانية</span><strong>10000 جنية</strong><small>المستخدم: 8250 جنية</small></div>
+          <div><span>المتبقي</span><strong class="green-text">1750 جنية</strong><small>82.5%</small></div>
+          <div class="progress"><i style="width:82.5%"></i></div>
+        </div>
+        <div class="budget-list">
+          <div class="budget-row"><i class="entertain">▣</i><div><b>ترفيه</b><small>الميزانية: 1500 جنية</small><div class="bar"><i style="width:50%"></i></div></div><strong>750 جنية<small>متبقي 50%</small></strong></div>
+          <div class="budget-row"><i class="bills">▤</i><div><b>فواتير</b><small>الميزانية: 2000 جنية</small><div class="bar"><i style="width:100%"></i></div></div><strong>2000 جنية<small>مستخدم 100%</small></strong></div>
+          <div class="budget-row"><i class="care">♡</i><div><b>العناية الشخصية</b><small>الميزانية: 1500 جنية</small><div class="bar"><i style="width:80%"></i></div></div><strong>1200 جنية<small>متبقي 20%</small></strong></div>
+          <div class="budget-row"><i class="home-icon">⌂</i><div><b>مستلزمات المنزل</b><small>الميزانية: 5000 جنية</small><div class="bar"><i style="width:86%"></i></div></div><strong>4300 جنية<small>متبقي 14%</small></strong></div>
+        </div>
+      </section>
+
+      <section class="panel" id="analysis">
+        <div class="panel-heading">
+          <h2>الدخل مقابل المصروفات</h2>
+          <a href="#analysis">التحليل ‹</a>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-green"></i> الدخل</span>
+          <span><i class="legend-red"></i> المصروفات</span>
+        </div>
+        <div class="chart-box"><canvas id="incomeChart"></canvas></div>
+      </section>
+
+      <section class="panel" id="accounts">
+        <div class="panel-heading">
+          <h2>ملخص الحساب</h2>
+          <a href="#accounts">التفاصيل ‹</a>
+        </div>
+        <div class="account-list">
+          <div class="account-row"><i class="bank">▥</i><div><b>حساب جاري</b><small>بنك مصر [•••• 4532]</small></div><strong>8,450 جنية</strong></div>
+          <div class="account-row"><i class="saving">♟</i><div><b>حساب التوفير</b><small>بنك مصر [•••• 8901]</small></div><strong>297,540 جنية</strong></div>
+          <div class="account-row"><i class="credit">▤</i><div><b>بطاقة ائتمان</b><small>متاح: 1,850 جنية من 2,500 جنية</small></div><strong class="negative">- 6,000 جنية</strong></div>
+        </div>
+      </section>
+
+      <section class="panel" id="payment">
+        <div class="panel-heading">
+          <h2>وسائل الدفع</h2>
+          <a href="#payment">إدارة ‹</a>
+        </div>
+        <div class="payment-cards">
+          <article class="payment-card visa">
+            <span class="card-chip">▰</span><b class="card-brand">VISA</b>
+            <span class="main-number">4532&nbsp; •••• &nbsp;•••• &nbsp;••••</span>
+            <div class="card-info"><span>تنتهي<br><b>12/26</b></span><span>حامل البطاقة<br><b>سيف أسامة</b></span></div>
+            <small>أساسية</small>
+          </article>
+          <article class="payment-card mastercard">
+            <span class="card-chip">▰</span><b class="card-brand">◉ Mastercard</b>
+            <span class="main-number">8901&nbsp; •••• &nbsp;•••• &nbsp;••••</span>
+            <div class="card-info"><span>تنتهي<br><b>08/27</b></span><span>حامل البطاقة<br><b>سيف أسامة</b></span></div>
+          </article>
+          <article class="payment-card paypal">
+            <b class="paypal-logo">P</b><span class="paypal-title">حساب Paypal</span>
+            <div class="card-info"><span>الحالة<br><b class="verified">موثق</b></span><span>الإيميل<br><b>seif@example.com</b></span></div>
+          </article>
+        </div>
+      </section>
+      <footer>© 2025 مدبّر - إدارة أموالك بذكاء</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">×</button>
+      <h2 id="modalTitle">إضافة معاملة</h2>
+      <form id="transactionForm">
+        <label>اسم المعاملة<input id="txName" required placeholder="مثال: مشتريات المنزل"></label>
+        <label>المبلغ بالجنيه<input id="txAmount" type="number" min="1" required placeholder="0"></label>
+        <label>نوع المعاملة<select id="txType"><option value="expense">مصروف</option><option value="income">دخل</option></select></label>
+        <button class="primary-btn" type="submit">حفظ المعاملة</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</body>
+</html>
